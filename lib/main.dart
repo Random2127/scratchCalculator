@@ -31,8 +31,8 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final List<String> _list = ButtonString.buttons;
-  String _input = 'input';
-  String _result = 'result';
+  String _input = '';
+  String _result = '';
 
   @override
   Widget build(BuildContext context) {
@@ -47,6 +47,7 @@ class _HomePageState extends State<HomePage> {
         children: [
           Expanded(
             child: Container(
+              //input
               alignment: Alignment.bottomRight,
               color: Theme.of(context).colorScheme.onSurface,
               child: Column(
@@ -54,6 +55,7 @@ class _HomePageState extends State<HomePage> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Container(
+                    //result
                     alignment: Alignment.centerLeft,
                     child: Text(
                       _result,
@@ -75,19 +77,19 @@ class _HomePageState extends State<HomePage> {
             flex: 2,
             child: GridView.builder(
               physics: NeverScrollableScrollPhysics(),
-              itemCount: _list.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 4,
               ),
+              itemCount: _list.length,
               itemBuilder: (context, index) {
-                final btnText = _list[index];
+                final buttonText = _list[index];
 
                 return MyButton(
-                  buttonText: btnText,
+                  buttonText: buttonText,
                   colorButton: isNumber(_list[index])
                       ? Theme.of(context).colorScheme.primary
                       : Theme.of(context).colorScheme.onSurfaceVariant,
-                  buttomTapped: () => _onButtonPressed(btnText),
+                  buttomTapped: () => _onButtonPressed(buttonText),
                 );
               },
             ),
